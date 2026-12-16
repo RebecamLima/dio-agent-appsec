@@ -71,10 +71,9 @@ Esses ajustes não estavam no roteiro inicial, mas foram essenciais para que o a
 
 ### 1. O Agente Perguntando Contexto Antes de Agir
 A imagem abaixo prova que o agente carregou a skill e interrompeu a resposta para investigar o ambiente antes de sugerir comandos de correção.
-![Agente pedindo contexto](evidencias/print1-contexto.png)
+![Agente pedindo contexto](evidencias/print2-context.png)
 
-### 2. Skill Instalada e Ativa
-A imagem mostra a interface do Hermes carregando a skill na categoria `security` e o terminal posicionado na pasta do projeto.
-![Skills](evidencias/print2-skills.png)
-
+### 2. Código Vulnerável vs. Código Corrigido
+A imagem mostra os arquivos do laboratório e a estrutura do projeto no VS Code.
+![Códigos](evidencias/print1-codigos.png)
 
