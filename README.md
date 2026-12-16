@@ -30,18 +30,6 @@ A skill está registrada em `skills/vulnerability-analysis/` e define um process
 - **`AGENTS.md`**: Inclusão da skill na tabela de regras do agente.
 - **`security-lab/`**: Pasta contendo o código de estudo (veja abaixo).
 
-- ---
-
-## 🧠 Aprendizados e dificuldades
-
-Durante o desenvolvimento, enfrentei alguns obstáculos que ajudaram a entender como o harness funciona na prática:
-
-- **Descoberta do diretório de skills:** a skill `vulnerability-analysis` estava na pasta `skills/` do projeto, mas o Hermes não a reconhecia. Descobri que o harness lê skills de `%LOCALAPPDATA%\hermes\skills\`. Copiei a pasta para o local correto e validei com `hermes skills list`, que passou a exibir a skill com status `enabled`.
-- **Estrutura de pastas no Windows:** o projeto veio com uma pasta `dio-agent-main` dentro de outra, o que causou confusão nos caminhos do terminal. Organizei a estrutura antes de publicar.
-- **PATH do Hermes:** após a instalação, o comando `hermes` não era reconhecido de imediato. Foi necessário abrir uma nova janela do terminal para que o PATH atualizado fosse carregado.
-- **Validação do comportamento:** antes da skill, o agente respondia diretamente com comandos. Depois de carregar a skill, ele passou a interromper a resposta para perguntar o contexto — o que confirmou que o processo estava funcionando.
-
-Esses ajustes não estavam no roteiro inicial, mas foram essenciais para que o agente se comportasse como esperado.
 
 ---
 
@@ -64,3 +52,29 @@ Para reproduzir este ambiente, é necessário ter o Hermes Agent instalado.
    ```bash
    git clone https://github.com/SEU_USUARIO/dio-agent-appsec.git
    cd dio-agent-appsec
+   
+
+   Aprendizados e dificuldades
+Durante o desenvolvimento, enfrentei alguns obstáculos que ajudaram a entender como o harness funciona na prática:
+
+Descoberta do diretório de skills: a skill vulnerability-analysis estava na pasta skills/ do projeto, mas o Hermes não a reconhecia. Descobri que o harness lê skills de %LOCALAPPDATA%\hermes\skills\. Copiei a pasta para o local correto e validei com hermes skills list, que passou a exibir a skill com status enabled.
+Estrutura de pastas no Windows: o projeto veio com uma pasta dio-agent-main dentro de outra, o que causou confusão nos caminhos do terminal. Organizei a estrutura antes de publicar.
+PATH do Hermes: após a instalação, o comando hermes não era reconhecido de imediato. Foi necessário abrir uma nova janela do terminal para que o PATH atualizado fosse carregado.
+Validação do comportamento: antes da skill, o agente respondia diretamente com comandos. Depois de carregar a skill, ele passou a interromper a resposta para perguntar o contexto — o que confirmou que o processo estava funcionando.
+Esses ajustes não estavam no roteiro inicial, mas foram essenciais para que o agente se comportasse como esperado.
+
+
+****
+---
+
+## 📸 Evidências de Funcionamento
+
+### 1. O Agente Perguntando Contexto Antes de Agir
+A imagem abaixo prova que o agente carregou a skill e interrompeu a resposta para investigar o ambiente antes de sugerir comandos de correção.
+![Agente pedindo contexto](evidencias/print1-contexto.png)
+
+### 2. Skill Instalada e Ativa
+A imagem mostra a interface do Hermes carregando a skill na categoria `security` e o terminal posicionado na pasta do projeto.
+![Skills](evidencias/print2-skills.png)
+
+
